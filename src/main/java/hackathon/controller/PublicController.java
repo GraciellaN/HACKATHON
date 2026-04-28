@@ -70,4 +70,12 @@ public class PublicController {
 		return "public/qui-sommes-nous.html";
 	}
 
+	// -------
+	// contact()
+
+	@GetMapping( "/contact" )
+	public String contact() {
+		return "public/contact.html";
+	}
+
 }

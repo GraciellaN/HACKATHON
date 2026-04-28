@@ -7,36 +7,60 @@
   <link rel="stylesheet" href="../../static/css/styles.css" />
 </head>
 
-<body>
+<body class="home-page">
 
-  <!-- -->
-  <!-- En-tête de page - barre de navigation -->
-  <!-- -->
   <header th:replace="~{_fragments/layout :: header }"></header>
 
-  <!-- -->
-  <!-- Contenu de la page -->
-  <!-- -->
-  <section class="container my-3">
+  <main>
+    <section class="home-hero">
+      <div class="container text-center">
+        <p class="home-kicker"><i class="bi bi-rocket-takeoff"></i> Prochaine edition bientot disponible</p>
+        <h1>Transformez vos idees en projets innovants</h1>
+        <p class="home-lead">
+          Hackat'School aide a gerer les inscriptions, les equipes, les projets,
+          les benevoles et les resultats au meme endroit.
+        </p>
+        <div class="home-actions">
+          <a class="btn btn-primary" href="#inscription">S'inscrire au Hackathon</a>
+          <a class="btn btn-outline-light" href="#programme">Voir le Programme</a>
+        </div>
+      </div>
+    </section>
 
-    <h1 class="text-center">Hackathon</h1>
+    <section id="programme" class="home-section">
+      <div class="container">
+        <div class="home-section-title">
+          <h2>Pourquoi participer a Hackat'School ?</h2>
+          <p>Une experience faite pour apprendre, creer un projet et travailler en equipe.</p>
+        </div>
+        <div class="home-grid">
+          <article>
+            <i class="bi bi-lightbulb"></i>
+            <h3>Inscriptions</h3>
+            <p>Les participants peuvent s'inscrire et recevoir les infos importantes.</p>
+          </article>
+          <article>
+            <i class="bi bi-people"></i>
+            <h3>Equipes</h3>
+            <p>Chaque participant peut creer ou rejoindre une equipe.</p>
+          </article>
+          <article>
+            <i class="bi bi-trophy"></i>
+            <h3>Projets</h3>
+            <p>Les equipes peuvent presenter leur idee et suivre leur avancement.</p>
+          </article>
+          <article id="inscription">
+            <i class="bi bi-bullseye"></i>
+            <h3>Resultats</h3>
+            <p>Les classements peuvent etre publies rapidement apres les evaluations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <br><br>
-
-    <div class="col-12 col-sm-6 my-3 mx-auto text-center">
-      <img class="img-fluid" th:src="@{/img/hackathon.jpg}" style="max-width: 320px;">
-    </div> <!-- Fin Colonne 2 -->
-
-    <br><br><br>
-
-  </section> <!-- Fin Contenu de la page -->
-
-  <!-- -->
-  <!-- Pied de page -->
-  <!-- -->
   <footer th:replace="~{_fragments/layout :: footer}"> </footer>
 
-  <!-- Scripts définis dans le layout -->
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
 
 </body>
