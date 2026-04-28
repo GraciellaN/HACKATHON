@@ -5,6 +5,6 @@ CD /D "%~dp0"
 ECHO. & ECHO.
 
 IF EXIST  1-tables.txt DEL 1-tables.txt
-C:\DEV26\utils\bin\elevate.exe -c MKLINK  1-tables.txt sql\1-tables.sql ^& ECHO. ^& PAUSE
+C:\DEV26\utils\bin\elevate.exe -c MKLINK  1-tables.txt hackathon\1-tables.sql ^& ECHO. ^& PAUSE
 
 ::ECHO. & PAUSE
