@@ -2,15 +2,238 @@
 @import url(../lib/bootstrap/bootstrap-icons.min.css);
 @import url(../lib/fontawesome/css/all.min.css);
 
-/* classe nospin - supprime le spinner das champs de type number */
-/*-------*/
-/* Chrome, Safari, Edge, Opera */
 input.nospin::-webkit-outer-spin-button,
 input.nospin::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-/* Firefox */
+
 input.nospin[type=number] {
   -moz-appearance: textfield;
+}
+
+.app-navbar {
+  min-height: 58px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .10);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2837, 48, 68, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.app-navbar .navbar-toggler {
+  border-color: #dbe3ef;
+}
+
+.app-footer {
+  background: #fff;
+  color: #526078;
+  border-top: 1px solid #dbe3ef;
+}
+
+.app-navbar .navbar-brand {
+  color: #2563eb;
+}
+
+.app-navbar .nav-link {
+  color: #253044;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.app-navbar .nav-link:hover {
+  color: #2563eb;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.app-brand__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-right: .4rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: #fff;
+}
+
+.app-nav-cta {
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #c026d3);
+  font-weight: 700;
+}
+
+.home-page {
+  background: #f7f9fc;
+  color: #172033;
+}
+
+.home-hero {
+  position: relative;
+  min-height: 58vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, .12), transparent 20%),
+    linear-gradient(135deg, #0786b7 0%, #2563eb 52%, #b82fd1 100%);
+  color: white;
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -1px;
+  left: -8%;
+  height: 76px;
+  background: #f7f9fc;
+  clip-path: ellipse(55% 70% at 50% 100%);
+}
+
+.home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: 1rem;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.home-hero h1 {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.home-lead {
+  max-width: 620px;
+  margin: 1.25rem auto 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+
+.home-section {
+  padding: 3.5rem 0 4rem;
+}
+
+.home-section-title {
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.home-section-title h2 {
+  margin-bottom: .5rem;
+  font-weight: 800;
+}
+
+.home-section-title p {
+  color: #526078;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.home-grid article {
+  min-height: 180px;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: white;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
+}
+
+.home-grid i {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.home-grid h3 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}
+
+.home-grid p {
+  color: #526078;
+}
+
+.page-simple {
+  background: #f7f9fc;
+  color: #172033;
+}
+
+.simple-section {
+  padding: 4rem 0;
+  min-height: calc(100vh - 136px);
+  display: flex;
+  align-items: center;
+}
+
+.simple-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.simple-card h1 {
+  font-weight: 800;
+}
+
+.simple-card p {
+  color: #526078;
+}
+
+.simple-card .home-kicker {
+  background: #eef5ff;
+  color: #2563eb;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
 }
