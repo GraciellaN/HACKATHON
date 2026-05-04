@@ -5,9 +5,9 @@ CREATE TABLE Utilisateur(
    id_utilisateur INTEGER,
    Nom VARCHAR(50)  NOT NULL,
    prenom VARCHAR(50)  NOT NULL,
-   email VARCHAR(50)  NOT NULL,
+   email VARCHAR(50)  NOT NULL CHECK (email LIKE '%_@_%._%'),
    competence VARCHAR(50) ,
-   mot_de_passe VARCHAR(50)  NOT NULL,
+   mot_de_passe VARCHAR(255)  NOT NULL,
    PRIMARY KEY(id_utilisateur),
    UNIQUE(email)
 );
@@ -33,7 +33,7 @@ CREATE TABLE Hackathon(
 
 CREATE TABLE Role(
    id_role INTEGER,
-   nom VARCHAR(50)  NOT NULL,
+   nom VARCHAR(50)  NOT NULL CHECK (nom IN ('Participant', 'Jury', 'Mentor', 'Admin', 'Chef de projet')),
    PRIMARY KEY(id_role),
    UNIQUE(nom)
 );
@@ -61,6 +61,20 @@ CREATE TABLE Mentor(
    nom VARCHAR(50)  NOT NULL,
    prenom VARCHAR(50)  NOT NULL,
    PRIMARY KEY(id_menthor)
+);
+
+CREATE TABLE Compte(
+   id_compte INTEGER,
+   pseudo VARCHAR(50)  NOT NULL,
+   empreinte_mdp VARCHAR(255)  NOT NULL CHECK (LENGTH(empreinte_mdp) >= 8),
+   email VARCHAR(50)  NOT NULL CHECK (email LIKE '%_@_%._%'),
+   role_admin BOOLEAN NOT NULL DEFAULT FALSE,
+   id_utilisateur INTEGER NOT NULL,
+   PRIMARY KEY(id_compte),
+   UNIQUE(id_utilisateur),
+   UNIQUE(pseudo),
+   UNIQUE(email),
+   FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur)
 );
 
 CREATE TABLE Equipe(
