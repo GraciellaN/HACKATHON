@@ -1,5 +1,6 @@
 package hackathon.controller;
 
+import static hackathon.util.Alert.Color.INFO;
 import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
 
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -9,7 +10,10 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.RememberMeServices;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import hackathon.util.Alert;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -76,6 +80,32 @@ public class PublicController {
 	@GetMapping( "/contact" )
 	public String contact() {
 		return "public/contact.html";
+	}
+
+	// -------
+	// programme()
+
+	@GetMapping( "/programme" )
+	public String programme() {
+		return "public/programme.html";
+	}
+
+	// -------
+	// inscription()
+
+	@GetMapping( "/inscription" )
+	public String inscription() {
+		return "public/inscription.html";
+	}
+
+	// -------
+	// inscriptionSubmit()
+
+	@PostMapping( "/inscription" )
+	public String inscriptionSubmit( RedirectAttributes ra ) {
+		ra.addFlashAttribute( "alert",
+				new Alert( INFO, "L'inscription sera enregistree quand la base de donnees sera branchee." ) );
+		return "redirect:/inscription";
 	}
 
 }
