@@ -1,0 +1,167 @@
+<!doctype html>
+<html th:with="tabTitle='Programme'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body class="programme-page">
+
+  <header th:replace="~{_fragments/layout :: header }"></header>
+
+  <main class="programme-main">
+    <section class="programme-hero">
+      <div class="container">
+        <div class="programme-title">
+          <span class="programme-title__icon"><i class="bi bi-calendar-event"></i></span>
+          <h1>Programme du Hackathon</h1>
+          <p>Decouvrez toutes les conferences, ateliers et evenements organises lors de Hackat'School</p>
+        </div>
+
+        <div class="programme-stats" aria-label="Statistiques du programme">
+          <article class="programme-stat programme-stat--blue">
+            <strong>6</strong>
+            <span>Evenements</span>
+          </article>
+          <article class="programme-stat programme-stat--purple">
+            <strong>2</strong>
+            <span>Jours</span>
+          </article>
+          <article class="programme-stat programme-stat--green">
+            <strong>200+</strong>
+            <span>Participants</span>
+          </article>
+          <article class="programme-stat programme-stat--pink">
+            <strong>0</strong>
+            <span>Mes inscriptions</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="programme-list">
+      <div class="container">
+        <article class="programme-card">
+          <div class="programme-card__content">
+            <span class="programme-badge">Conference</span>
+            <h2>Intelligence Artificielle et Innovation</h2>
+            <p class="programme-speaker"><i class="bi bi-person"></i> Dr. Marie Laurent - Tech Innovations</p>
+            <p>Decouvrez comment l'IA transforme le monde de l'innovation et les opportunites pour les developpeurs.</p>
+
+            <div class="programme-meta">
+              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
+              <span><i class="bi bi-clock"></i> 09:00 - 10:30</span>
+              <span><i class="bi bi-geo-alt"></i> Amphitheatre A</span>
+            </div>
+
+            <div class="programme-progress" aria-label="145 participants sur 200">
+              <div class="programme-progress__labels">
+                <span>145 / 200 participants</span>
+                <strong>55 places restantes</strong>
+              </div>
+              <div class="programme-progress__track">
+                <span style="width: 72.5%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="programme-card__action">
+            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
+          </div>
+        </article>
+
+        <article class="programme-card">
+          <div class="programme-card__content">
+            <span class="programme-badge programme-badge--workshop">Atelier</span>
+            <h2>Prototype rapide avec Spring Boot</h2>
+            <p class="programme-speaker"><i class="bi bi-person"></i> Karim Benali - CodeLab</p>
+            <p>Un atelier pratique pour creer une premiere API et brancher une interface web simple.</p>
+
+            <div class="programme-meta">
+              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
+              <span><i class="bi bi-clock"></i> 11:00 - 12:30</span>
+              <span><i class="bi bi-geo-alt"></i> Salle B204</span>
+            </div>
+
+            <div class="programme-progress" aria-label="32 participants sur 40">
+              <div class="programme-progress__labels">
+                <span>32 / 40 participants</span>
+                <strong>8 places restantes</strong>
+              </div>
+              <div class="programme-progress__track">
+                <span style="width: 80%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="programme-card__action">
+            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
+          </div>
+        </article>
+
+        <article class="programme-card">
+          <div class="programme-card__content">
+            <span class="programme-badge programme-badge--event">Evenement</span>
+            <h2>Lancement officiel du hackathon</h2>
+            <p class="programme-speaker"><i class="bi bi-person"></i> Equipe Hackat'School</p>
+            <p>Presentation des themes, des regles, des equipes encadrantes et du deroulement des deux jours.</p>
+
+            <div class="programme-meta">
+              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
+              <span><i class="bi bi-clock"></i> 14:00 - 15:00</span>
+              <span><i class="bi bi-geo-alt"></i> Hall principal</span>
+            </div>
+
+            <div class="programme-progress" aria-label="180 participants sur 200">
+              <div class="programme-progress__labels">
+                <span>180 / 200 participants</span>
+                <strong>20 places restantes</strong>
+              </div>
+              <div class="programme-progress__track">
+                <span style="width: 90%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="programme-card__action">
+            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
+          </div>
+        </article>
+
+        <article class="programme-card">
+          <div class="programme-card__content">
+            <span class="programme-badge">Conference</span>
+            <h2>Pitcher son projet devant un jury</h2>
+            <p class="programme-speaker"><i class="bi bi-person"></i> Sarah Nguyen - Startup Studio</p>
+            <p>Conseils concrets pour presenter une idee, expliquer son impact et convaincre en quelques minutes.</p>
+
+            <div class="programme-meta">
+              <span><i class="bi bi-calendar3"></i> 16 Mars 2026</span>
+              <span><i class="bi bi-clock"></i> 10:00 - 11:00</span>
+              <span><i class="bi bi-geo-alt"></i> Amphitheatre A</span>
+            </div>
+
+            <div class="programme-progress" aria-label="96 participants sur 120">
+              <div class="programme-progress__labels">
+                <span>96 / 120 participants</span>
+                <strong>24 places restantes</strong>
+              </div>
+              <div class="programme-progress__track">
+                <span style="width: 80%"></span>
+              </div>
+            </div>
+          </div>
+          <div class="programme-card__action">
+            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer th:replace="~{_fragments/layout :: footer}"> </footer>
+
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+
+</body>
+
+</html>
