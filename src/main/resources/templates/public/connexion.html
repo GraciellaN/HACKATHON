@@ -31,13 +31,13 @@
       <!-- Formulaire de saisie -->
       <form class="mb-auto" th:action="@{/login}" method="post">
 
-        <!-- E-mail ou pseudo -->
+        <!-- E-mail -->
         <div class="row my-2">
           <div class="col-12 col-xl-5">
-            <label for="username" class="form-label">E-mail (ou&nbsp;pesudo)</label>
+            <label for="username" class="form-label">E-mail</label>
           </div>
           <div class="col">
-            <input type="text" id="username" name="username" required autofocus class="form-control">
+            <input type="email" id="username" name="username" required autofocus class="form-control">
           </div>
         </div>
 
