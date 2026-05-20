@@ -1,35 +1,26 @@
 package hackathon.controller;
 
 import static hackathon.util.Alert.Color.INFO;
-import static org.springframework.security.web.context.HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY;
+import static hackathon.util.Alert.Color.SUCCESS;
+import static hackathon.util.Alert.Color.WARNING;
 
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.web.authentication.RememberMeServices;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import hackathon.repository.UtilisateurRepository;
 import hackathon.util.Alert;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
 public class PublicController {
 
-	// -------
-	// Champs
-	// -------
-
-	private final UserDetailsService	userDetailsService;
-	private final RememberMeServices	rememberMeServices;
-
-	private boolean autoConnect = true; // true -> active l'autoconnexion
+	private final UtilisateurRepository	utilisateurRepository;
+	private final PasswordEncoder		passwordEncoder;
 
 	// -------
 	// Endpoints
@@ -39,22 +30,7 @@ public class PublicController {
 	// home()
 
 	@GetMapping( "/" )
-	public String home( HttpServletRequest request, HttpServletResponse response ) {
-
-		// Connexion automatique avec le compe admin
-		var	session	= request.getSession( true );
-		var	sc		= (SecurityContext) session.getAttribute( SPRING_SECURITY_CONTEXT_KEY );
-		if ( sc == null && autoConnect ) {
-			var	userDetails	= userDetailsService.loadUserByUsername( "admin" );
-			var	authReq		= new UsernamePasswordAuthenticationToken( userDetails, null,
-					userDetails.getAuthorities() );
-			rememberMeServices.loginSuccess( request, response, authReq );
-			sc = SecurityContextHolder.getContext();
-			sc.setAuthentication( authReq );
-			session.setAttribute( SPRING_SECURITY_CONTEXT_KEY, sc );
-		}
-
-		autoConnect = false;
+	public String home() {
 		return "public/accueil.html";
 	}
 
@@ -102,10 +78,32 @@ public class PublicController {
 	// inscriptionSubmit()
 
 	@PostMapping( "/inscription" )
-	public String inscriptionSubmit( RedirectAttributes ra ) {
-		ra.addFlashAttribute( "alert",
-				new Alert( INFO, "L'inscription sera enregistree quand la base de donnees sera branchee." ) );
-		return "redirect:/inscription";
+	public String inscriptionSubmit(
+			@RequestParam String nom,
+			@RequestParam String prenom,
+			@RequestParam String email,
+			@RequestParam String password,
+			@RequestParam String passwordConfirm,
+			RedirectAttributes ra ) {
+
+		if ( !password.equals( passwordConfirm ) ) {
+			ra.addFlashAttribute( "alert", new Alert( WARNING, "Les mots de passe ne correspondent pas." ) );
+			return "redirect:/inscription";
+		}
+
+		if ( utilisateurRepository.existsByEmail( email ) ) {
+			ra.addFlashAttribute( "alert", new Alert( WARNING, "Cette adresse e-mail est deja utilisee." ) );
+			return "redirect:/inscription";
+		}
+
+		utilisateurRepository.create(
+				nom.trim(),
+				prenom.trim(),
+				email.trim().toLowerCase(),
+				passwordEncoder.encode( password ) );
+
+		ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Compte cree. Vous pouvez maintenant vous connecter." ) );
+		return "redirect:/connexion";
 	}
 
 }
