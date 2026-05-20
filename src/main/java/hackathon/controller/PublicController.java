@@ -91,6 +91,12 @@ public class PublicController {
 			return "redirect:/inscription";
 		}
 
+		email = email.trim().toLowerCase();
+		if ( !email.matches( "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" ) ) {
+			ra.addFlashAttribute( "alert", new Alert( WARNING, "Adresse e-mail invalide." ) );
+			return "redirect:/inscription";
+		}
+
 		if ( utilisateurRepository.existsByEmail( email ) ) {
 			ra.addFlashAttribute( "alert", new Alert( WARNING, "Cette adresse e-mail est deja utilisee." ) );
 			return "redirect:/inscription";
@@ -99,7 +105,7 @@ public class PublicController {
 		utilisateurRepository.create(
 				nom.trim(),
 				prenom.trim(),
-				email.trim().toLowerCase(),
+				email,
 				passwordEncoder.encode( password ) );
 
 		ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Compte cree. Vous pouvez maintenant vous connecter." ) );
