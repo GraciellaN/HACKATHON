@@ -1,0 +1,67 @@
+<!doctype html>
+<html th:with="tabTitle='Jury - Mes projets'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: jury-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Mes projets a evaluer</h2>
+
+    <div class="mx-auto" style="max-width: 70rem;">
+      <div class="simple-card">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Projet</th>
+                <th>Equipe</th>
+                <th class="text-center">Note</th>
+                <th class="text-center">Statut</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="p : ${projets}">
+                <td>
+                  <div th:text="${p.titre}" class="fw-bold">Titre</div>
+                  <small class="text-muted" th:text="${p.description}">Desc</small>
+                </td>
+                <td th:text="${p.nomEquipe}">Equipe</td>
+                <td class="text-center">
+                  <span th:if="${p.note > 0 || p.validee}" th:text="${p.note + '/20'}">0/20</span>
+                  <span th:unless="${p.note > 0 || p.validee}" class="text-muted">-</span>
+                </td>
+                <td class="text-center">
+                  <span th:if="${p.validee}" class="badge bg-success">Validee</span>
+                  <span th:unless="${p.validee}" class="badge bg-warning text-dark">En attente</span>
+                </td>
+                <td class="text-end">
+                  <a th:unless="${p.validee}" th:href="@{/jury/evaluer(idProjet=${p.idProjet})}"
+                    class="btn btn-sm btn-primary">Evaluer</a>
+                  <a th:if="${p.validee}" th:href="@{/jury/evaluer(idProjet=${p.idProjet})}"
+                    class="btn btn-sm btn-outline-secondary">Voir</a>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(projets)}">
+                <td colspan="5" class="text-center text-muted">
+                  Aucun projet ne vous est assigne pour l'instant.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

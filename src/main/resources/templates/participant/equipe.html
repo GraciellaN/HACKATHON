@@ -1,0 +1,164 @@
+<!doctype html>
+<html th:with="tabTitle='Mon equipe'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Mon equipe</h2>
+
+    <div class="mx-auto" style="max-width: 58rem;">
+
+      <!-- Pas encore dans une equipe -->
+      <div th:if="${equipe == null}">
+
+        <!-- Invitations recues -->
+        <div th:if="${!#lists.isEmpty(invitationsRecues)}" class="simple-card mb-4">
+          <h4 class="h5 mb-3"><i class="bi bi-envelope-fill text-primary"></i> Invitations en attente</h4>
+          <div th:each="inv : ${invitationsRecues}" class="d-flex align-items-center justify-content-between border-bottom py-2">
+            <div>
+              <strong th:text="${inv.nomEquipe}">Equipe</strong>
+              <span class="text-muted ms-2" th:text="${'par ' + inv.prenomChef + ' ' + inv.nomChef}">par Chef</span>
+            </div>
+            <div class="d-flex gap-2">
+              <form th:action="@{/participant/equipe/invitation/accepter}" method="post">
+                <input type="hidden" name="idInvitation" th:value="${inv.idInvitation}">
+                <button type="submit" class="btn btn-sm btn-success">Accepter</button>
+              </form>
+              <form th:action="@{/participant/equipe/invitation/refuser}" method="post">
+                <input type="hidden" name="idInvitation" th:value="${inv.idInvitation}">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Refuser</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creer une equipe -->
+        <div class="simple-card">
+          <h4 class="h5 mb-3"><i class="bi bi-people-fill text-primary"></i> Creer mon equipe et proposer mon projet</h4>
+          <p class="text-muted small">Vous deviendrez chef d'equipe. L'admin validera votre inscription avant que votre equipe soit visible.</p>
+          <form th:action="@{/participant/equipe/creer}" method="post">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Nom de l'equipe</label>
+              <input type="text" name="nomEquipe" placeholder="Ex: Les Innovateurs" required maxlength="50" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Titre du projet</label>
+              <input type="text" name="titre" placeholder="Ex: Application de suivi carbone" required maxlength="50" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Description du projet</label>
+              <textarea name="description" placeholder="Decrivez votre projet en quelques phrases..." required maxlength="500" rows="3" class="form-control"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-check2-circle"></i> Creer l'equipe et soumettre le projet
+            </button>
+          </form>
+        </div>
+
+        <div th:if="${#lists.isEmpty(invitationsRecues)}" class="text-center text-muted mt-4">
+          <i class="bi bi-people fs-1"></i>
+          <p class="mt-2">Vous n'avez pas encore d'invitation. Attendez qu'un chef d'equipe vous invite, ou creez votre propre equipe.</p>
+        </div>
+
+      </div>
+
+      <!-- Dans une equipe -->
+      <div th:unless="${equipe == null}">
+
+        <!-- Info equipe -->
+        <div class="simple-card mb-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <h4 class="h5 mb-0" th:text="${equipe.nomEquipe}">Nom equipe</h4>
+            <span th:if="${estChef}" class="badge bg-warning text-dark">Chef d'equipe</span>
+            <span th:unless="${estChef}" class="badge bg-secondary">Membre</span>
+          </div>
+        </div>
+
+        <!-- Membres -->
+        <div class="simple-card mb-4">
+          <h4 class="h5 mb-3">Membres <span class="badge bg-secondary" th:text="${#lists.size(membres)}">0</span></h4>
+          <div th:each="m : ${membres}" class="d-flex align-items-center justify-content-between py-2 border-bottom">
+            <div>
+              <span th:text="${m.prenom + ' ' + m.nom}">Prenom Nom</span>
+              <span th:if="${m.estChef}" class="badge bg-warning text-dark ms-2 small">Chef</span>
+            </div>
+            <form th:if="${estChef && !m.estChef}" th:action="@{/participant/equipe/retirer}" method="post">
+              <input type="hidden" name="idUtilisateur" th:value="${m.idUtilisateur}">
+              <button type="submit" class="btn btn-sm btn-outline-danger"
+                onclick="return confirm('Retirer ce membre ?')">Retirer</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Section chef : invitations envoyees + inviter -->
+        <div th:if="${estChef}">
+
+          <!-- Invitations en attente -->
+          <div class="simple-card mb-4" th:if="${!#lists.isEmpty(invitationsEnvoyees)}">
+            <h4 class="h5 mb-3">Invitations en attente</h4>
+            <div th:each="inv : ${invitationsEnvoyees}" class="d-flex align-items-center justify-content-between py-2 border-bottom">
+              <span th:text="${inv.prenom + ' ' + inv.nom + ' — ' + inv.email}">Prenom Nom</span>
+              <form th:action="@{/participant/equipe/invitation/annuler}" method="post">
+                <input type="hidden" name="idInvitation" th:value="${inv.idInvitation}">
+                <button type="submit" class="btn btn-sm btn-outline-secondary">Annuler</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Demandes de rejoindre -->
+          <div class="simple-card mb-4" th:if="${!#lists.isEmpty(demandesRecues)}">
+            <h4 class="h5 mb-3"><i class="bi bi-person-plus-fill text-success"></i> Demandes pour rejoindre l'equipe <span class="badge bg-success" th:text="${#lists.size(demandesRecues)}">0</span></h4>
+            <div th:each="d : ${demandesRecues}" class="d-flex align-items-center justify-content-between py-2 border-bottom">
+              <div>
+                <span th:text="${d.prenom + ' ' + d.nom}">Prenom Nom</span>
+                <span class="text-muted small ms-2" th:text="${d.email}">email</span>
+              </div>
+              <div class="d-flex gap-2">
+                <form th:action="@{/participant/equipe/demande/accepter}" method="post">
+                  <input type="hidden" name="idDemande" th:value="${d.idDemande}">
+                  <button type="submit" class="btn btn-sm btn-success">Accepter</button>
+                </form>
+                <form th:action="@{/participant/equipe/demande/refuser}" method="post">
+                  <input type="hidden" name="idDemande" th:value="${d.idDemande}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Refuser</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inviter des participants -->
+          <div class="simple-card">
+            <h4 class="h5 mb-3">Inviter des participants</h4>
+            <div th:if="${#lists.isEmpty(invitables)}" class="text-muted small">
+              Aucun participant disponible pour le moment.
+            </div>
+            <div th:each="p : ${invitables}" class="d-flex align-items-center justify-content-between py-2 border-bottom">
+              <div>
+                <span th:text="${p.prenom + ' ' + p.nom}">Prenom Nom</span>
+                <span class="text-muted small ms-2" th:text="${p.email}">email</span>
+              </div>
+              <form th:action="@{/participant/equipe/inviter}" method="post">
+                <input type="hidden" name="idUtilisateur" th:value="${p.idUtilisateur}">
+                <button type="submit" class="btn btn-sm btn-primary">Inviter</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

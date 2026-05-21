@@ -1,5 +1,5 @@
 <!doctype html>
-<html th:with="tabTitle='Programme'" lang="fr">
+<html th:with="tabTitle='Programme'" lang="fr" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
 
 <body class="programme-page">
 
-  <header th:replace="~{_fragments/layout :: header }"></header>
+  <header th:replace="~{_fragments/layout :: header}"></header>
 
   <main class="programme-main">
     <section class="programme-hero">
@@ -17,149 +17,158 @@
         <div class="programme-title">
           <span class="programme-title__icon"><i class="bi bi-calendar-event"></i></span>
           <h1>Programme du Hackathon</h1>
-          <p>Decouvrez toutes les conferences, ateliers et evenements organises lors de Hackat'School</p>
+          <p th:if="${hackathon != null}"
+            th:text="${hackathon.nom + ' — ' + hackathon.lieu}">Hackat'School</p>
+          <p th:unless="${hackathon != null}">
+            Decouvrez toutes les conferences et evenements organises lors de Hackat'School
+          </p>
         </div>
 
         <div class="programme-stats" aria-label="Statistiques du programme">
           <article class="programme-stat programme-stat--blue">
-            <strong>6</strong>
-            <span>Evenements</span>
+            <strong th:text="${#lists.size(conferences)}">0</strong>
+            <span>Conferences</span>
           </article>
-          <article class="programme-stat programme-stat--purple">
-            <strong>2</strong>
-            <span>Jours</span>
+          <article class="programme-stat programme-stat--purple" th:if="${hackathon != null}">
+            <strong th:text="${hackathon.statut}">Statut</strong>
+            <span>Statut</span>
           </article>
-          <article class="programme-stat programme-stat--green">
-            <strong>200+</strong>
-            <span>Participants</span>
+          <article class="programme-stat programme-stat--green" th:if="${hackathon != null}">
+            <strong th:text="${hackathon.dateDebut}">date</strong>
+            <span>Debut</span>
           </article>
-          <article class="programme-stat programme-stat--pink">
-            <strong>0</strong>
-            <span>Mes inscriptions</span>
+          <article class="programme-stat programme-stat--pink" th:if="${hackathon != null}">
+            <strong th:text="${hackathon.dateFin}">date</strong>
+            <span>Fin</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section th:if="${hackathon != null}" class="py-4" style="background:#f8f9fa;">
+      <div class="container">
+        <div class="mx-auto simple-card" style="max-width: 58rem;">
+          <h2 class="h5 mb-3"><i class="bi bi-calendar-event text-primary"></i> <span th:text="${hackathon.nom}">Hackathon</span></h2>
+          <div class="row g-2">
+            <div class="col-6 col-md-3">
+              <div class="text-muted small">Lieu</div>
+              <div class="fw-bold" th:text="${hackathon.lieu}">-</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="text-muted small">Statut</div>
+              <span class="badge bg-success" th:text="${hackathon.statut}">-</span>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="text-muted small">Debut</div>
+              <div class="fw-bold" th:text="${hackathon.dateDebut}">-</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="text-muted small">Fin</div>
+              <div class="fw-bold" th:text="${hackathon.dateFin}">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-3" style="background:#fff; border-bottom:1px solid #eee;">
+      <div class="container text-center">
+        <a sec:authorize="isAnonymous()" class="btn btn-primary btn-lg" th:href="@{/inscription}">
+          <i class="bi bi-person-plus"></i> Creer un compte pour participer
+        </a>
+        <form sec:authorize="isAuthenticated() and !hasAnyRole('PARTICIPANT', 'JURY', 'ADMIN')"
+              th:action="@{/programme/inscrire}" method="post" class="d-inline">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-check2-circle"></i> S'inscrire au hackathon
+          </button>
+        </form>
+        <div sec:authorize="hasRole('PARTICIPANT')" class="d-flex flex-column align-items-center gap-2">
+          <span class="text-success fw-bold">
+            <i class="bi bi-check-circle-fill"></i> Vous etes inscrit au hackathon
+          </span>
+          <div class="d-flex gap-2">
+            <a th:href="@{/participant/equipe}" class="btn btn-outline-primary">
+              <i class="bi bi-people"></i> Mon equipe
+            </a>
+            <a th:href="@{/participant/projet}" class="btn btn-outline-secondary">
+              <i class="bi bi-folder-plus"></i> Mon projet
+            </a>
+          </div>
+        </div>
+        <span sec:authorize="hasAnyRole('JURY', 'ADMIN')" class="text-warning fw-bold">
+          <i class="bi bi-star-fill"></i> Vous participez en tant que jury / admin
+        </span>
+      </div>
+    </section>
+
+    <section class="py-4" th:if="${equipes != null and not #lists.isEmpty(equipes)}">
+      <div class="container">
+        <h2 class="h4 mb-3 text-center">Equipes inscrites</h2>
+        <div class="row g-3" style="max-width: 70rem; margin: auto;">
+          <div class="col-md-6" th:each="equipe : ${equipes}">
+            <div class="simple-card h-100">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="h5 mb-0" th:text="${equipe.nomEquipe}">Equipe</h3>
+                <span class="badge bg-secondary" th:text="${equipe.nbMembres}">0</span>
+              </div>
+              <p class="fw-bold mb-1" th:text="${equipe.titre}">Titre projet</p>
+              <p class="text-muted small mb-3" th:text="${equipe.description}">Description</p>
+              <form sec:authorize="hasRole('PARTICIPANT')" th:action="@{/participant/equipe/rejoindre}" method="post">
+                <input type="hidden" name="idEquipe" th:value="${equipe.idEquipe}">
+                <button type="submit" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-person-plus"></i> Demander a rejoindre
+                </button>
+              </form>
+              <span sec:authorize="isAnonymous()" class="text-muted small">
+                <i class="bi bi-lock"></i> Connectez-vous pour rejoindre
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="programme-list">
       <div class="container">
-        <article class="programme-card">
+
+        <div th:if="${#lists.isEmpty(conferences)}" class="text-center py-5">
+          <i class="bi bi-calendar-x fs-1 text-muted"></i>
+          <p class="text-muted mt-3">Aucune conference programmee pour l'instant.</p>
+          <p class="text-muted small">Revenez bientot !</p>
+        </div>
+
+        <article th:each="conf : ${conferences}" class="programme-card">
           <div class="programme-card__content">
-            <span class="programme-badge">Conference</span>
-            <h2>Intelligence Artificielle et Innovation</h2>
-            <p class="programme-speaker"><i class="bi bi-person"></i> Dr. Marie Laurent - Tech Innovations</p>
-            <p>Decouvrez comment l'IA transforme le monde de l'innovation et les opportunites pour les developpeurs.</p>
+            <span class="programme-badge" th:text="${conf.nomPartenaire}">Partenaire</span>
+            <h2 th:text="${conf.titre}">Titre de la conference</h2>
+            <p class="programme-speaker">
+              <i class="bi bi-building"></i>
+              <span th:text="${conf.nomPartenaire}">Organisme</span>
+            </p>
 
-            <div class="programme-meta">
-              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
-              <span><i class="bi bi-clock"></i> 09:00 - 10:30</span>
-              <span><i class="bi bi-geo-alt"></i> Amphitheatre A</span>
+            <div class="programme-meta" th:if="${!conf.horaires.isBlank()}">
+              <span><i class="bi bi-clock"></i> <span th:text="${conf.horaires}">00:00</span></span>
             </div>
-
-            <div class="programme-progress" aria-label="145 participants sur 200">
-              <div class="programme-progress__labels">
-                <span>145 / 200 participants</span>
-                <strong>55 places restantes</strong>
-              </div>
-              <div class="programme-progress__track">
-                <span style="width: 72.5%"></span>
-              </div>
+            <div class="programme-meta" th:if="${conf.horaires.isBlank()}">
+              <span class="text-muted"><i class="bi bi-clock"></i> Horaire a confirmer</span>
             </div>
           </div>
+
           <div class="programme-card__action">
-            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
+            <span sec:authorize="hasRole('PARTICIPANT')" class="text-muted small">
+              <i class="bi bi-check-circle-fill text-success"></i> Inscrit
+            </span>
+            <span sec:authorize="isAnonymous()" class="text-muted small">
+              <i class="bi bi-lock"></i> Connectez-vous
+            </span>
           </div>
         </article>
 
-        <article class="programme-card">
-          <div class="programme-card__content">
-            <span class="programme-badge programme-badge--workshop">Atelier</span>
-            <h2>Prototype rapide avec Spring Boot</h2>
-            <p class="programme-speaker"><i class="bi bi-person"></i> Karim Benali - CodeLab</p>
-            <p>Un atelier pratique pour creer une premiere API et brancher une interface web simple.</p>
-
-            <div class="programme-meta">
-              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
-              <span><i class="bi bi-clock"></i> 11:00 - 12:30</span>
-              <span><i class="bi bi-geo-alt"></i> Salle B204</span>
-            </div>
-
-            <div class="programme-progress" aria-label="32 participants sur 40">
-              <div class="programme-progress__labels">
-                <span>32 / 40 participants</span>
-                <strong>8 places restantes</strong>
-              </div>
-              <div class="programme-progress__track">
-                <span style="width: 80%"></span>
-              </div>
-            </div>
-          </div>
-          <div class="programme-card__action">
-            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
-          </div>
-        </article>
-
-        <article class="programme-card">
-          <div class="programme-card__content">
-            <span class="programme-badge programme-badge--event">Evenement</span>
-            <h2>Lancement officiel du hackathon</h2>
-            <p class="programme-speaker"><i class="bi bi-person"></i> Equipe Hackat'School</p>
-            <p>Presentation des themes, des regles, des equipes encadrantes et du deroulement des deux jours.</p>
-
-            <div class="programme-meta">
-              <span><i class="bi bi-calendar3"></i> 15 Mars 2026</span>
-              <span><i class="bi bi-clock"></i> 14:00 - 15:00</span>
-              <span><i class="bi bi-geo-alt"></i> Hall principal</span>
-            </div>
-
-            <div class="programme-progress" aria-label="180 participants sur 200">
-              <div class="programme-progress__labels">
-                <span>180 / 200 participants</span>
-                <strong>20 places restantes</strong>
-              </div>
-              <div class="programme-progress__track">
-                <span style="width: 90%"></span>
-              </div>
-            </div>
-          </div>
-          <div class="programme-card__action">
-            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
-          </div>
-        </article>
-
-        <article class="programme-card">
-          <div class="programme-card__content">
-            <span class="programme-badge">Conference</span>
-            <h2>Pitcher son projet devant un jury</h2>
-            <p class="programme-speaker"><i class="bi bi-person"></i> Sarah Nguyen - Startup Studio</p>
-            <p>Conseils concrets pour presenter une idee, expliquer son impact et convaincre en quelques minutes.</p>
-
-            <div class="programme-meta">
-              <span><i class="bi bi-calendar3"></i> 16 Mars 2026</span>
-              <span><i class="bi bi-clock"></i> 10:00 - 11:00</span>
-              <span><i class="bi bi-geo-alt"></i> Amphitheatre A</span>
-            </div>
-
-            <div class="programme-progress" aria-label="96 participants sur 120">
-              <div class="programme-progress__labels">
-                <span>96 / 120 participants</span>
-                <strong>24 places restantes</strong>
-              </div>
-              <div class="programme-progress__track">
-                <span style="width: 80%"></span>
-              </div>
-            </div>
-          </div>
-          <div class="programme-card__action">
-            <a class="btn btn-primary app-nav-cta" th:href="@{/inscription}">S'inscrire</a>
-          </div>
-        </article>
       </div>
     </section>
   </main>
 
-  <footer th:replace="~{_fragments/layout :: footer}"> </footer>
-
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
 
 </body>

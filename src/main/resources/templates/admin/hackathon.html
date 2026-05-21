@@ -1,0 +1,75 @@
+<!doctype html>
+<html th:with="tabTitle='Admin - Hackathon'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: admin-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Gestion du hackathon</h2>
+
+    <div class="mx-auto simple-card" style="max-width: 42rem;">
+      <form th:action="@{/admin/hackathon}" method="post">
+        <div class="mb-3">
+          <label for="nom" class="form-label">Nom</label>
+          <input id="nom" name="nom" required maxlength="50" class="form-control"
+            th:value="${hackathon != null ? hackathon.nom : ''}">
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="dateDebut" class="form-label">Date debut</label>
+            <input id="dateDebut" name="dateDebut" type="date" required class="form-control"
+              th:value="${hackathon != null ? hackathon.dateDebut : ''}">
+          </div>
+          <div class="col-md-6">
+            <label for="dateFin" class="form-label">Date fin</label>
+            <input id="dateFin" name="dateFin" type="date" required class="form-control"
+              th:value="${hackathon != null ? hackathon.dateFin : ''}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="statut" class="form-label">Statut</label>
+          <select id="statut" name="statut" class="form-select" required>
+            <option value="Prévu"    th:selected="${hackathon != null && hackathon.statut == 'Prévu'}">Prevu</option>
+            <option value="En cours" th:selected="${hackathon != null && hackathon.statut == 'En cours'}">En cours</option>
+            <option value="Terminé"  th:selected="${hackathon != null && hackathon.statut == 'Terminé'}">Termine</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="lieu" class="form-label">Lieu</label>
+          <input id="lieu" name="lieu" required maxlength="50" class="form-control"
+            th:value="${hackathon != null ? hackathon.lieu : ''}">
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary">Sauvegarder</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="mx-auto simple-card mt-4" style="max-width: 42rem;" th:if="${hackathon != null}">
+      <h3 class="h5">Soumissions de projets</h3>
+      <p>
+        Statut actuel :
+        <span th:if="${hackathon.soumissionsOuvertes}" class="badge bg-success">Ouvertes</span>
+        <span th:unless="${hackathon.soumissionsOuvertes}" class="badge bg-danger">Fermees</span>
+      </p>
+      <form th:action="@{/admin/hackathon/soumissions}" method="post">
+        <input type="hidden" name="idHackathon" th:value="${hackathon.id}">
+        <button type="submit" class="btn btn-outline-secondary"
+          th:text="${hackathon.soumissionsOuvertes ? 'Fermer les soumissions' : 'Ouvrir les soumissions'}">
+          Toggle
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

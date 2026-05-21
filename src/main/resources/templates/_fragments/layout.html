@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:fragment="head(titre)">
   <meta charset="utf-8" />
@@ -37,13 +37,33 @@
               <a th:href="@{/programme}" class="nav-link">Programme</a>
             </li>
             <li class="nav-item">
+              <a th:href="@{/resultats}" class="nav-link">Resultats</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('PARTICIPANT')">
+              <a th:href="@{/participant}" class="nav-link">Participant</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasAnyRole('JURY', 'ADMIN')">
+              <a th:href="@{/jury}" class="nav-link">Jury</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/admin}" class="nav-link">Admin</a>
+            </li>
+            <li class="nav-item">
               <a th:href="@{/contact}" class="nav-link">Contact</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" sec:authorize="isAuthenticated()">
+              <a th:href="@{/profil}" class="nav-link">Profil</a>
+            </li>
+            <li class="nav-item" sec:authorize="isAnonymous()">
               <a th:href="@{/connexion}" class="nav-link">Connexion</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" sec:authorize="isAnonymous()">
               <a th:href="@{/inscription}" class="btn btn-primary app-nav-cta">S'inscrire</a>
+            </li>
+            <li class="nav-item" sec:authorize="isAuthenticated()">
+              <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-secondary app-nav-cta">Deconnexion</button>
+              </form>
             </li>
           </ul>
         </div>
@@ -58,6 +78,25 @@
   <th:block th:fragment="bottom-scripts">
     <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
   </th:block>
+
+  <nav th:fragment="jury-nav" class="container mt-3">
+    <div class="d-flex flex-wrap gap-2 mb-1">
+      <a th:href="@{/jury/projets}" class="btn btn-sm btn-outline-secondary">Mes projets</a>
+      <a th:href="@{/jury/classement}" class="btn btn-sm btn-outline-secondary">Classement provisoire</a>
+    </div>
+  </nav>
+
+  <nav th:fragment="admin-nav" class="container mt-3">
+    <div class="d-flex flex-wrap gap-2 mb-1">
+      <a th:href="@{/admin/dashboard}" class="btn btn-sm btn-outline-secondary">Dashboard</a>
+      <a th:href="@{/admin/utilisateurs}" class="btn btn-sm btn-outline-secondary">Utilisateurs</a>
+      <a th:href="@{/admin/hackathon}" class="btn btn-sm btn-outline-secondary">Hackathon</a>
+      <a th:href="@{/admin/equipes}" class="btn btn-sm btn-outline-secondary">Equipes</a>
+      <a th:href="@{/admin/projets}" class="btn btn-sm btn-outline-secondary">Projets</a>
+      <a th:href="@{/admin/conferences}" class="btn btn-sm btn-outline-secondary">Conferences</a>
+      <a th:href="@{/admin/partenaires}" class="btn btn-sm btn-outline-secondary">Partenaires</a>
+    </div>
+  </nav>
 
 </body>
 
