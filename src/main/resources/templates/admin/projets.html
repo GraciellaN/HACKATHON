@@ -1,0 +1,79 @@
+<!doctype html>
+<html th:with="tabTitle='Admin - Projets'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: admin-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Gestion des projets</h2>
+
+    <div class="mx-auto" style="max-width: 80rem;">
+      <div class="simple-card">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Equipe</th>
+                <th>Jury assigne</th>
+                <th style="width: 160px;">Score (/20)</th>
+                <th class="text-end">Assigner jury</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="p : ${projets}">
+                <td>
+                  <div th:text="${p.titre}">Titre</div>
+                  <small class="text-muted" th:text="${p.description}">Desc</small>
+                </td>
+                <td th:text="${p.nomEquipe}">Equipe</td>
+                <td>
+                  <span th:if="${p.aJury}" th:text="${p.juryNom}" class="badge bg-info text-dark">Jury</span>
+                  <span th:unless="${p.aJury}" class="text-muted">Non assigne</span>
+                </td>
+                <td>
+                  <form th:action="@{/admin/projets/score}" method="post" class="d-flex gap-1">
+                    <input type="hidden" name="idProjet" th:value="${p.idProjet}">
+                    <input type="number" name="score" min="0" max="20" th:value="${p.score}"
+                      class="form-control form-control-sm" style="width: 70px;">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                  </form>
+                </td>
+                <td class="text-end">
+                  <form th:action="@{/admin/projets/jury}" method="post" class="d-flex gap-1 justify-content-end"
+                    th:if="${!#lists.isEmpty(jurys)}">
+                    <input type="hidden" name="idProjet" th:value="${p.idProjet}">
+                    <select name="idJury" class="form-select form-select-sm" style="width: auto;">
+                      <option th:each="j : ${jurys}" th:value="${j.id}"
+                        th:text="${j.nom + ' ' + j.prenom}">Jury</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Assigner</button>
+                  </form>
+                  <span th:if="${#lists.isEmpty(jurys)}" class="text-muted small">Pas de jury</span>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(projets)}">
+                <td colspan="5" class="text-center text-muted">Aucun projet soumis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div th:if="${#lists.isEmpty(jurys)}" class="alert alert-warning mt-3">
+          Aucun membre jury. Allez dans
+          <a th:href="@{/admin/utilisateurs}">Utilisateurs</a> pour assigner le role Jury.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

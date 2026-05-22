@@ -1,0 +1,72 @@
+<!doctype html>
+<html th:with="tabTitle='Admin - Partenaires'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: admin-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Gestion des partenaires</h2>
+
+    <div class="mx-auto" style="max-width: 58rem;">
+
+      <div class="simple-card mb-4">
+        <h3 class="h5 mb-3">Ajouter un partenaire</h3>
+        <form th:action="@{/admin/partenaires/sauvegarder}" method="post" class="row g-2 align-items-end">
+          <input type="hidden" name="id" value="0">
+          <div class="col-md">
+            <label class="form-label">Nom</label>
+            <input name="nom" required maxlength="50" class="form-control">
+          </div>
+          <div class="col-md">
+            <label class="form-label">Type</label>
+            <input name="type" maxlength="50" class="form-control" placeholder="ex: Entreprise, Institution...">
+          </div>
+          <div class="col-md-auto">
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="simple-card">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Type</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="p : ${partenaires}">
+                <td th:text="${p.nom}">Nom</td>
+                <td th:text="${p.type.isBlank() ? '-' : p.type}">Type</td>
+                <td class="text-end">
+                  <form th:action="@{/admin/partenaires/supprimer}" method="post" class="d-inline"
+                    onsubmit="return confirm('Supprimer ce partenaire ?')">
+                    <input type="hidden" name="id" th:value="${p.id}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                  </form>
+                </td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(partenaires)}">
+                <td colspan="3" class="text-center text-muted">Aucun partenaire.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

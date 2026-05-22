@@ -1,0 +1,73 @@
+<!doctype html>
+<html th:with="tabTitle='Admin - Dashboard'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: admin-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Dashboard</h2>
+
+    <div class="row g-3 mb-4" style="max-width: 58rem; margin: auto;">
+      <div class="col-6 col-md-3">
+        <div class="simple-card text-center">
+          <div class="display-6 fw-bold text-primary" th:text="${stats.nbInscrits}">0</div>
+          <div class="text-muted">Inscrits</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="simple-card text-center">
+          <div class="display-6 fw-bold text-success" th:text="${stats.nbEquipes}">0</div>
+          <div class="text-muted">Equipes</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="simple-card text-center">
+          <div class="display-6 fw-bold text-warning" th:text="${stats.nbProjets}">0</div>
+          <div class="text-muted">Projets soumis</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="simple-card text-center">
+          <div class="display-6 fw-bold text-info" th:text="${stats.nbPartenaires}">0</div>
+          <div class="text-muted">Partenaires</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto simple-card" style="max-width: 58rem;" th:if="${hackathon != null}">
+      <h3 class="h5 mb-3">Hackathon en cours : <span th:text="${hackathon.nom}">Nom</span></h3>
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Statut :</strong> <span th:text="${hackathon.statut}">Statut</span></p>
+          <p><strong>Lieu :</strong> <span th:text="${hackathon.lieu}">Lieu</span></p>
+          <p><strong>Du</strong> <span th:text="${hackathon.dateDebut}">date</span>
+             <strong>au</strong> <span th:text="${hackathon.dateFin}">date</span></p>
+        </div>
+        <div class="col-md-6">
+          <p>
+            <strong>Soumissions :</strong>
+            <span th:if="${hackathon.soumissionsOuvertes}" class="badge bg-success">Ouvertes</span>
+            <span th:unless="${hackathon.soumissionsOuvertes}" class="badge bg-danger">Fermees</span>
+          </p>
+          <a th:href="@{/admin/hackathon}" class="btn btn-sm btn-outline-primary">Modifier le hackathon</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto simple-card text-center" style="max-width: 58rem;" th:if="${hackathon == null}">
+      <p class="text-muted">Aucun hackathon configure.</p>
+      <a th:href="@{/admin/hackathon}" class="btn btn-primary">Creer un hackathon</a>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

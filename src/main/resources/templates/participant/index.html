@@ -1,0 +1,75 @@
+<!doctype html>
+<html th:with="tabTitle='Espace participant'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header }"></header>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Espace participant</h2>
+
+    <div class="mx-auto" style="max-width: 58rem;">
+      <p class="text-center text-muted">
+        Bienvenue <strong th:text="${utilisateur.prenom}">Participant</strong>.
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <a th:href="@{/programme}" class="text-decoration-none">
+            <article class="simple-card h-100">
+              <h3 class="h5">Consulter le programme</h3>
+              <p>Voir les conferences, ateliers et temps forts du hackathon.</p>
+            </article>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a th:href="@{/participant/equipe}" class="text-decoration-none">
+            <article class="simple-card h-100">
+              <h3 class="h5">Mon equipe</h3>
+              <div th:if="${equipeId == null}">
+                <p>Vous n'appartenez pas encore a une equipe.</p>
+                <span th:if="${nbInvitations > 0}" class="badge bg-primary" th:text="${nbInvitations + ' invitation(s) en attente'}">1 invitation</span>
+              </div>
+              <div th:unless="${equipeId == null}">
+                <p>Vous etes dans une equipe.</p>
+                <span th:if="${qualifiee}" class="badge bg-success">Equipe qualifiee !</span>
+                <span th:unless="${qualifiee}" class="badge bg-secondary">Pas encore qualifiee</span>
+              </div>
+            </article>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a th:href="@{/participant/projet}" class="text-decoration-none">
+            <article class="simple-card h-100">
+              <h3 class="h5">Soumettre un projet</h3>
+              <p th:if="${projet == null}">Creez ou rejoignez une equipe avant de soumettre un projet.</p>
+              <p th:unless="${projet == null}" th:text="${projet.titre}">Projet</p>
+            </article>
+          </a>
+        </div>
+
+        <div class="col-md-6">
+          <a th:href="@{/resultats}" class="text-decoration-none">
+            <article class="simple-card h-100">
+              <h3 class="h5">Consulter les resultats</h3>
+              <p>Voir le classement des projets publies.</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>
