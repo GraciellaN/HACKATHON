@@ -6,7 +6,7 @@ import org.springframework.data.repository.CrudRepository;
 
 import hackathon.domain.Utilisateur;
 
-public interface UtilisateurRespository extends CrudRepository<Utilisateur, Integer>{
+public interface UtilisateurRepository extends CrudRepository<Utilisateur, Integer>{
 	
 	Optional<Utilisateur> findByEmail(String email);
 
