@@ -1,0 +1,68 @@
+<!doctype html>
+<html th:with="tabTitle='Jury - Evaluer'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div th:replace="~{_fragments/layout :: jury-nav}"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Evaluation du projet</h2>
+
+    <div class="mx-auto" style="max-width: 42rem;">
+
+      <div class="simple-card mb-4">
+        <h3 class="h5" th:text="${projet.titre}">Titre</h3>
+        <p class="text-muted mb-1"><strong>Equipe :</strong> <span th:text="${projet.nomEquipe}">Equipe</span></p>
+        <p th:text="${projet.description}">Description</p>
+      </div>
+
+      <div th:if="${projet.validee}" class="simple-card">
+        <div class="alert alert-success mb-3">Evaluation validee — non modifiable.</div>
+        <p><strong>Note :</strong> <span th:text="${projet.note + ' / 20'}">0/20</span></p>
+        <p><strong>Commentaire :</strong> <span th:text="${projet.commentaires.isBlank() ? 'Aucun' : projet.commentaires}">-</span></p>
+        <a th:href="@{/jury/projets}" class="btn btn-outline-secondary">Retour</a>
+      </div>
+
+      <div th:unless="${projet.validee}" class="simple-card">
+        <form th:action="@{/jury/evaluer}" method="post" class="mb-4">
+          <input type="hidden" name="idEvaluation" th:value="${projet.idEvaluation}">
+          <div class="mb-3">
+            <label for="note" class="form-label">Note (0 a 20)</label>
+            <input id="note" name="note" type="number" min="0" max="20" required
+              th:value="${projet.note}" class="form-control" style="max-width: 120px;">
+          </div>
+          <div class="mb-3">
+            <label for="commentaires" class="form-label">Commentaire</label>
+            <textarea id="commentaires" name="commentaires" rows="3" maxlength="50"
+              class="form-control" th:text="${projet.commentaires}"></textarea>
+            <small class="text-muted">50 caracteres max</small>
+          </div>
+          <button type="submit" class="btn btn-primary">Sauvegarder</button>
+        </form>
+
+        <hr>
+
+        <div>
+          <p class="text-muted small">Une fois validee, l'evaluation ne peut plus etre modifiee.</p>
+          <form th:action="@{/jury/valider}" method="post"
+            onsubmit="return confirm('Valider definitivement cette evaluation ?')">
+            <input type="hidden" name="idEvaluation" th:value="${projet.idEvaluation}">
+            <button type="submit" class="btn btn-success">Valider l'evaluation</button>
+            <a th:href="@{/jury/projets}" class="btn btn-outline-secondary ms-2">Retour</a>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(python -c ' *)",
+      "PowerShell(pip install PyPDF2 --quiet 2>&1)",
+      "PowerShell(tail -3)",
+      "PowerShell(python -m pip install PyPDF2 2>&1)",
+      "Bash(python3 -m pip install PyPDF2)",
+      "Bash(python3 -c ' *)",
+      "Bash(./gradlew compileJava)",
+      "Bash(java -jar gradle/wrapper/gradle-wrapper.jar compileJava)"
+    ]
+  }
+}

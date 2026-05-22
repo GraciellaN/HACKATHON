@@ -35,7 +35,22 @@ public class SecurityConfig {
 				.logout( logout -> logout.logoutUrl( "/logout" ).logoutSuccessUrl( "/disconnected" ) )
 				.exceptionHandling( req -> req.accessDeniedPage( "/accessDenied" ) )
 				.authorizeHttpRequests(
-						auth -> auth.requestMatchers( "/*", "/css/**", "/img/**", "/js/**", "/lib/**" ).permitAll() )
+						auth -> auth.requestMatchers(
+								"/",
+								"/contact",
+								"/programme",
+								"/resultats",
+								"/inscription",
+								"/connexion",
+								"/login",
+								"/disconnected",
+								"/accessDenied",
+								"/mentions-legales",
+								"/qui-sommes-nous",
+								"/css/**",
+								"/img/**",
+								"/js/**",
+								"/lib/**" ).permitAll() )
 				.authorizeHttpRequests( auth -> auth.anyRequest().authenticated() );
 
 		return httpSecurity.build();

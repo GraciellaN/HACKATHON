@@ -1,0 +1,112 @@
+<!doctype html>
+<html th:with="tabTitle='Mon profil'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <main class="container my-5">
+    <div class="mx-auto" style="max-width: 44rem;">
+
+      <div class="simple-card mb-4 text-center py-4">
+        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 80px; height: 80px;">
+          <span class="text-white fw-bold fs-2"
+            th:text="${#strings.toUpperCase(#strings.substring(utilisateur.prenom, 0, 1)) + #strings.toUpperCase(#strings.substring(utilisateur.nom, 0, 1))}">
+            XX
+          </span>
+        </div>
+
+        <h3 class="h4 mb-1" th:text="${utilisateur.prenom + ' ' + utilisateur.nom}">Prenom Nom</h3>
+        <p class="text-muted mb-3" th:text="${utilisateur.email}">email@example.com</p>
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+          <span th:each="role : ${roles}" th:text="${role}"
+            th:class="${role == 'Administrateur' ? 'badge fs-6 bg-danger' :
+                        role == 'Jury'           ? 'badge fs-6 bg-warning text-dark' :
+                        role == 'Participant'    ? 'badge fs-6 bg-primary' :
+                        role == 'Mentor'         ? 'badge fs-6 bg-success' :
+                                                   'badge fs-6 bg-info text-dark'}">Role</span>
+          <span th:if="${#lists.isEmpty(roles)}" class="badge fs-6 bg-secondary">Aucun role</span>
+        </div>
+      </div>
+
+      <div class="simple-card">
+        <h4 class="h5 mb-4">Modifier mes informations</h4>
+
+        <form th:action="@{/profil}" method="post">
+          <input type="hidden" name="idUtilisateur" th:value="${utilisateur.idUtilisateur}">
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="prenom" class="form-label">Prenom *</label>
+              <input type="text" id="prenom" name="prenom" th:value="${utilisateur.prenom}"
+                required maxlength="50" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label for="nom" class="form-label">Nom *</label>
+              <input type="text" id="nom" name="nom" th:value="${utilisateur.nom}"
+                required maxlength="50" class="form-control">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="email" class="form-label">E-mail *</label>
+            <input type="email" id="email" name="email" th:value="${utilisateur.email}"
+              required maxlength="50" pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" class="form-control">
+          </div>
+
+          <hr class="my-3">
+          <p class="text-muted small mb-3">Laissez vide pour ne pas changer le mot de passe.</p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="password" class="form-label">Nouveau mot de passe</label>
+              <div class="input-group">
+                <input type="password" id="password" name="password" minlength="3" class="form-control">
+                <button type="button" onclick="showHidePassword()" class="input-group-text btn-link">
+                  <i id="eyeIcon" class="bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="passwordConfirm" class="form-label">Confirmation</label>
+              <input type="password" id="passwordConfirm" name="passwordConfirm" minlength="3" class="form-control">
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 justify-content-end">
+            <a th:href="@{/}" class="btn btn-outline-secondary">Annuler</a>
+            <button type="submit" class="btn btn-primary">Sauvegarder</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+
+  <script>
+    function showHidePassword() {
+      var input = $('#password')
+      var icon = $('#eyeIcon')
+      if (input.attr('type') == 'password') {
+        input.attr('type', 'text')
+        icon.removeClass('bi-eye').addClass('bi-eye-slash');
+      } else {
+        input.attr('type', 'password')
+        icon.removeClass('bi-eye-slash').addClass('bi-eye');
+      }
+    }
+  </script>
+</body>
+
+</html>
