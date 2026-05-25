@@ -24,6 +24,7 @@
               <th>E-mail</th>
               <th>Roles</th>
               <th class="text-end">Jury</th>
+              <th class="text-end">Benevole</th>
             </tr>
           </thead>
           <tbody>
@@ -44,9 +45,21 @@
                   <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
                 </form>
               </td>
+              <td class="text-end">
+                <form th:if="${!#strings.contains(utilisateur.roles, 'Benevole')}"
+                  th:action="@{/admin/utilisateurs/benevole/ajouter}" method="post">
+                  <input type="hidden" name="idUtilisateur" th:value="${utilisateur.idUtilisateur}">
+                  <button type="submit" class="btn btn-sm btn-outline-primary">Ajouter</button>
+                </form>
+                <form th:if="${#strings.contains(utilisateur.roles, 'Benevole')}"
+                  th:action="@{/admin/utilisateurs/benevole/retirer}" method="post">
+                  <input type="hidden" name="idUtilisateur" th:value="${utilisateur.idUtilisateur}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                </form>
+              </td>
             </tr>
             <tr th:if="${#lists.isEmpty(utilisateurs)}">
-              <td colspan="5" class="text-center text-muted">Aucun utilisateur.</td>
+              <td colspan="6" class="text-center text-muted">Aucun utilisateur.</td>
             </tr>
           </tbody>
         </table>

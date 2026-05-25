@@ -56,6 +56,7 @@ public class SecurityService implements UserDetailsService {
 			case "administrateur", "admin" -> "ADMIN";
 			case "jury" -> "JURY";
 			case "mentor" -> "MENTOR";
+			case "benevole", "bénévole" -> "BENEVOLE";
 			case "chef d'equipe", "chef d’équipe", "chef de projet" -> "CHEF_EQUIPE";
 			case "participant" -> "PARTICIPANT";
 			default -> "";

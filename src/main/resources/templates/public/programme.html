@@ -82,9 +82,9 @@
             <i class="bi bi-check2-circle"></i> S'inscrire au hackathon
           </button>
         </form>
-        <div sec:authorize="hasRole('PARTICIPANT')" class="d-flex flex-column align-items-center gap-2">
+        <div sec:authorize="isAuthenticated() and !hasAnyRole('JURY', 'ADMIN')" class="d-flex flex-column align-items-center gap-2">
           <span class="text-success fw-bold">
-            <i class="bi bi-check-circle-fill"></i> Vous etes inscrit au hackathon
+            <i class="bi bi-check-circle-fill"></i> Vous pouvez creer ou rejoindre une equipe
           </span>
           <div class="d-flex gap-2">
             <a th:href="@{/participant/equipe}" class="btn btn-outline-primary">
@@ -113,7 +113,7 @@
               </div>
               <p class="fw-bold mb-1" th:text="${equipe.titre}">Titre projet</p>
               <p class="text-muted small mb-3" th:text="${equipe.description}">Description</p>
-              <form sec:authorize="hasRole('PARTICIPANT')" th:action="@{/participant/equipe/rejoindre}" method="post">
+              <form sec:authorize="isAuthenticated() and !hasAnyRole('JURY', 'ADMIN')" th:action="@{/participant/equipe/rejoindre}" method="post">
                 <input type="hidden" name="idEquipe" th:value="${equipe.idEquipe}">
                 <button type="submit" class="btn btn-sm btn-outline-primary">
                   <i class="bi bi-person-plus"></i> Demander a rejoindre
@@ -131,6 +131,18 @@
     <section class="programme-list">
       <div class="container">
 
+        <div class="mb-5" th:if="${partenaires != null and !#lists.isEmpty(partenaires)}">
+          <h2 class="h4 mb-3 text-center">Partenaires</h2>
+          <div class="row g-3" style="max-width: 70rem; margin: auto;">
+            <div class="col-md-4" th:each="p : ${partenaires}">
+              <article class="simple-card h-100">
+                <h3 class="h5 mb-1" th:text="${p.nom}">Partenaire</h3>
+                <span class="badge bg-secondary" th:if="${!p.type.isBlank()}" th:text="${p.type}">Type</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
         <div th:if="${#lists.isEmpty(conferences)}" class="text-center py-5">
           <i class="bi bi-calendar-x fs-1 text-muted"></i>
           <p class="text-muted mt-3">Aucune conference programmee pour l'instant.</p>
@@ -141,11 +153,15 @@
           <div class="programme-card__content">
             <span class="programme-badge" th:text="${conf.nomPartenaire}">Partenaire</span>
             <h2 th:text="${conf.titre}">Titre de la conference</h2>
+            <p th:if="${!conf.description.isBlank()}" th:text="${conf.description}">Description</p>
             <p class="programme-speaker">
               <i class="bi bi-building"></i>
               <span th:text="${conf.nomPartenaire}">Organisme</span>
             </p>
 
+            <div class="programme-meta" th:if="${!conf.lieu.isBlank()}">
+              <span><i class="bi bi-geo-alt"></i> <span th:text="${conf.lieu}">Lieu</span></span>
+            </div>
             <div class="programme-meta" th:if="${!conf.horaires.isBlank()}">
               <span><i class="bi bi-clock"></i> <span th:text="${conf.horaires}">00:00</span></span>
             </div>
@@ -155,8 +171,8 @@
           </div>
 
           <div class="programme-card__action">
-            <span sec:authorize="hasRole('PARTICIPANT')" class="text-muted small">
-              <i class="bi bi-check-circle-fill text-success"></i> Inscrit
+            <span sec:authorize="isAuthenticated() and !hasAnyRole('JURY', 'ADMIN')" class="text-muted small">
+              <i class="bi bi-check-circle-fill text-success"></i> Connecte
             </span>
             <span sec:authorize="isAnonymous()" class="text-muted small">
               <i class="bi bi-lock"></i> Connectez-vous

@@ -3,10 +3,7 @@ package hackathon.controller;
 import static hackathon.util.Alert.Color.SUCCESS;
 import static hackathon.util.Alert.Color.WARNING;
 
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,9 +12,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import hackathon.repository.AdminRepository;
-import hackathon.repository.ParticipantRepository;
-import hackathon.repository.UtilisateurRepository;
+import hackathon.service.AdminService;
+import hackathon.service.ParticipantService;
+import hackathon.service.UtilisateurService;
 import hackathon.util.Alert;
 import lombok.RequiredArgsConstructor;
 
@@ -25,11 +22,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PublicController {
 
-	private final UtilisateurRepository	utilisateurRepository;
+	private final UtilisateurService	utilisateurService;
 	private final PasswordEncoder		passwordEncoder;
-	private final AdminRepository		adminRepository;
-	private final ParticipantRepository	participantRepository;
-	private final UserDetailsService	userDetailsService;
+	private final AdminService		adminService;
+	private final ParticipantService	participantService;
 
 	@GetMapping( "/" )
 	public String home() {
@@ -53,23 +49,17 @@ public class PublicController {
 
 	@GetMapping( "/programme" )
 	public String programme( Model model ) {
-		model.addAttribute( "hackathon", adminRepository.findHackathon() );
-		model.addAttribute( "conferences", adminRepository.findAllConferences() );
-		model.addAttribute( "equipes", participantRepository.findEquipesAcceptees() );
+		model.addAttribute( "hackathon", adminService.findHackathon() );
+		model.addAttribute( "conferences", adminService.findAllConferences() );
+		model.addAttribute( "partenaires", adminService.findAllPartenaires() );
+		model.addAttribute( "equipes", participantService.findEquipesAcceptees() );
 		return "public/programme.html";
 	}
 
 	@PostMapping( "/programme/inscrire" )
 	public String inscrireAuHackathon( Authentication authentication, RedirectAttributes ra ) {
-		var utilisateur = utilisateurRepository.findByEmail( authentication.getName() );
-		utilisateurRepository.assignRole( utilisateur.idUtilisateur(), "Participant" );
-
-		var userDetails = userDetailsService.loadUserByUsername( authentication.getName() );
-		SecurityContextHolder.getContext().setAuthentication(
-				new UsernamePasswordAuthenticationToken( userDetails, null, userDetails.getAuthorities() ) );
-
-		ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Vous etes maintenant inscrit au hackathon !" ) );
-		return "redirect:/programme";
+		ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Vous pouvez maintenant creer ou rejoindre une equipe." ) );
+		return "redirect:/participant/equipe";
 	}
 
 	@GetMapping( "/inscription" )
@@ -97,12 +87,12 @@ public class PublicController {
 			return "redirect:/inscription";
 		}
 
-		if ( utilisateurRepository.existsByEmail( email ) ) {
+		if ( utilisateurService.existsByEmail( email ) ) {
 			ra.addFlashAttribute( "alert", new Alert( WARNING, "Cette adresse e-mail est deja utilisee." ) );
 			return "redirect:/inscription";
 		}
 
-		utilisateurRepository.create(
+		utilisateurService.create(
 				nom.trim(),
 				prenom.trim(),
 				email,

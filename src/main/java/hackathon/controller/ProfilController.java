@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import hackathon.repository.UtilisateurRepository;
+import hackathon.service.UtilisateurService;
 import hackathon.util.Alert;
 import lombok.RequiredArgsConstructor;
 
@@ -25,15 +25,15 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping( "/profil" )
 public class ProfilController {
 
-	private final UtilisateurRepository	utilisateurRepository;
+	private final UtilisateurService	utilisateurService;
 	private final PasswordEncoder		passwordEncoder;
 	private final UserDetailsService		userDetailsService;
 
 	@GetMapping
 	public String profil( Authentication authentication, Model model ) {
-		var utilisateur = utilisateurRepository.findByEmail( authentication.getName() );
+		var utilisateur = utilisateurService.findByEmail( authentication.getName() );
 		model.addAttribute( "utilisateur", utilisateur );
-		model.addAttribute( "roles", utilisateurRepository.findRoleNames( utilisateur.idUtilisateur() ) );
+		model.addAttribute( "roles", utilisateurService.findRoleNames( utilisateur.idUtilisateur() ) );
 		return "utilisateur/profil.html";
 	}
 
@@ -48,7 +48,7 @@ public class ProfilController {
 			@RequestParam String passwordConfirm,
 			RedirectAttributes ra ) {
 
-		var utilisateurActuel = utilisateurRepository.findByEmail( authentication.getName() );
+		var utilisateurActuel = utilisateurService.findByEmail( authentication.getName() );
 		if ( utilisateurActuel == null || !utilisateurActuel.idUtilisateur().equals( idUtilisateur ) ) {
 			ra.addFlashAttribute( "alert", new Alert( WARNING, "Profil introuvable." ) );
 			return "redirect:/profil";
@@ -60,7 +60,7 @@ public class ProfilController {
 			return "redirect:/profil";
 		}
 
-		if ( utilisateurRepository.existsByEmailExceptId( email, idUtilisateur ) ) {
+		if ( utilisateurService.existsByEmailExceptId( email, idUtilisateur ) ) {
 			ra.addFlashAttribute( "alert", new Alert( WARNING, "Cette adresse e-mail est deja utilisee." ) );
 			return "redirect:/profil";
 		}
@@ -70,7 +70,7 @@ public class ProfilController {
 			return "redirect:/profil";
 		}
 
-		utilisateurRepository.updateProfile(
+		utilisateurService.updateProfile(
 				idUtilisateur,
 				nom.trim(),
 				prenom.trim(),

@@ -21,7 +21,7 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <label class="form-label">Titre</label>
-              <input name="titre" required maxlength="50" class="form-control">
+              <input name="titre" required maxlength="100" class="form-control">
             </div>
             <div class="col-md-3">
               <label class="form-label">Horaire</label>
@@ -32,6 +32,16 @@
               <select name="idPartenaire" class="form-select" required>
                 <option th:each="p : ${partenaires}" th:value="${p.id}" th:text="${p.nom}">Partenaire</option>
               </select>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label">Lieu</label>
+              <input name="lieu" maxlength="100" class="form-control">
+            </div>
+            <div class="col-md-7">
+              <label class="form-label">Description</label>
+              <textarea name="description" maxlength="500" rows="2" class="form-control"></textarea>
             </div>
           </div>
           <button type="submit" class="btn btn-primary">Ajouter</button>
@@ -48,6 +58,8 @@
             <thead>
               <tr>
                 <th>Titre</th>
+                <th>Description</th>
+                <th>Lieu</th>
                 <th>Horaire</th>
                 <th>Partenaire</th>
                 <th class="text-end">Action</th>
@@ -56,6 +68,8 @@
             <tbody>
               <tr th:each="c : ${conferences}">
                 <td th:text="${c.titre}">Titre</td>
+                <td th:text="${c.description.isBlank() ? '-' : c.description}">Description</td>
+                <td th:text="${c.lieu.isBlank() ? '-' : c.lieu}">Lieu</td>
                 <td th:text="${c.horaires.isBlank() ? '-' : c.horaires}">Horaire</td>
                 <td th:text="${c.nomPartenaire}">Partenaire</td>
                 <td class="text-end">
@@ -67,7 +81,7 @@
                 </td>
               </tr>
               <tr th:if="${#lists.isEmpty(conferences)}">
-                <td colspan="4" class="text-center text-muted">Aucune conference.</td>
+                <td colspan="6" class="text-center text-muted">Aucune conference.</td>
               </tr>
             </tbody>
           </table>

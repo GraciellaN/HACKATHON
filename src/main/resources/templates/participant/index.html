@@ -18,6 +18,15 @@
         Bienvenue <strong th:text="${utilisateur.prenom}">Participant</strong>.
       </p>
 
+      <div class="simple-card mb-4" th:if="${annonces != null and !#lists.isEmpty(annonces)}">
+        <h3 class="h5 mb-3">Annonces</h3>
+        <div th:each="a : ${annonces}" class="border-bottom py-2">
+          <strong th:text="${a.titre}">Annonce</strong>
+          <p class="mb-1" th:text="${a.message}">Message</p>
+          <span class="text-muted small" th:text="${a.dateCreation}">Date</span>
+        </div>
+      </div>
+
       <div class="row g-3">
         <div class="col-md-6">
           <a th:href="@{/programme}" class="text-decoration-none">

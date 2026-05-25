@@ -13,20 +13,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import hackathon.repository.JuryRepository;
-import hackathon.repository.UtilisateurRepository;
+import hackathon.service.JuryService;
+import hackathon.service.UtilisateurService;
 import hackathon.util.Alert;
 import jakarta.annotation.security.RolesAllowed;
 import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
-@RolesAllowed( { "JURY", "ADMIN" } )
+@RolesAllowed( "JURY" )
 @RequestMapping( "/jury" )
 public class JuryController {
 
-	private final UtilisateurRepository	utilisateurRepository;
-	private final JuryRepository		juryRepository;
+	private final UtilisateurService	utilisateurService;
+	private final JuryService		juryService;
 
 	@GetMapping
 	public String accueilJury() {
@@ -35,8 +35,8 @@ public class JuryController {
 
 	@GetMapping( "/projets" )
 	public String projets( Authentication authentication, Model model ) {
-		var utilisateur = utilisateurRepository.findByEmail( authentication.getName() );
-		model.addAttribute( "projets", juryRepository.findProjetsAssignes( utilisateur.idUtilisateur() ) );
+		var utilisateur = utilisateurService.findByEmail( authentication.getName() );
+		model.addAttribute( "projets", juryService.findProjetsAssignes( utilisateur.idUtilisateur() ) );
 		return "jury/projets.html";
 	}
 
@@ -45,8 +45,8 @@ public class JuryController {
 			Authentication authentication,
 			@RequestParam String idProjet,
 			Model model ) {
-		var utilisateur = utilisateurRepository.findByEmail( authentication.getName() );
-		var projet = juryRepository.findProjetAssigne( idProjet, utilisateur.idUtilisateur() );
+		var utilisateur = utilisateurService.findByEmail( authentication.getName() );
+		var projet = juryService.findProjetAssigne( idProjet, utilisateur.idUtilisateur() );
 		if ( projet == null ) {
 			return "redirect:/jury/projets";
 		}
@@ -66,7 +66,7 @@ public class JuryController {
 			return "redirect:/jury/projets";
 		}
 		try {
-			juryRepository.sauvegarderEvaluation( idEvaluation, note, commentaires.trim() );
+			juryService.sauvegarderEvaluation( idEvaluation, note, commentaires.trim() );
 			ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Evaluation sauvegardee." ) );
 		} catch ( Exception e ) {
 			ra.addFlashAttribute( "alert", new Alert( DANGER, "Erreur : " + e.getMessage() ) );
@@ -78,14 +78,14 @@ public class JuryController {
 	public String validerEvaluation(
 			@RequestParam int idEvaluation,
 			RedirectAttributes ra ) {
-		juryRepository.validerEvaluation( idEvaluation );
+		juryService.validerEvaluation( idEvaluation );
 		ra.addFlashAttribute( "alert", new Alert( SUCCESS, "Evaluation validee. Elle ne peut plus etre modifiee." ) );
 		return "redirect:/jury/projets";
 	}
 
 	@GetMapping( "/classement" )
 	public String classement( Model model ) {
-		model.addAttribute( "classement", juryRepository.findClassementProvisoire() );
+		model.addAttribute( "classement", juryService.findClassementProvisoire() );
 		return "jury/classement.html";
 	}
 }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html th:with="tabTitle='Annonces'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header }"></header>
+
+  <div th:replace="~{_fragments/layout :: admin-nav}"></div>
+  <main class="container my-4">
+    <h2 class="mb-4 text-center">Annonces participants</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <section class="simple-card">
+          <h3 class="h5 mb-3">Publier une annonce</h3>
+          <form th:action="@{/admin/annonces/publier}" method="post" class="vstack gap-3">
+            <div>
+              <label class="form-label" for="titre">Titre</label>
+              <input id="titre" class="form-control" type="text" name="titre" required>
+            </div>
+
+            <div>
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-control" name="message" rows="6" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Publier</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="col-lg-8">
+        <section class="simple-card">
+          <div th:each="a : ${annonces}" class="border-bottom py-3">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+              <div>
+                <h3 class="h5 mb-1" th:text="${a.titre}">Annonce</h3>
+                <p class="mb-1" th:text="${a.message}">Message</p>
+                <span class="text-muted small" th:text="${a.dateCreation}">Date</span>
+              </div>
+              <form th:action="@{/admin/annonces/supprimer}" method="post">
+                <input type="hidden" name="idAnnonce" th:value="${a.idAnnonce}">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+              </form>
+            </div>
+          </div>
+
+          <p th:if="${#lists.isEmpty(annonces)}" class="text-center text-muted mb-0">Aucune annonce.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

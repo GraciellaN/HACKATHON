@@ -29,6 +29,7 @@ CREATE TABLE hackathon (
    statut               VARCHAR(50),
    lieu                 VARCHAR(50) NOT NULL,
    soumissions_ouvertes BOOLEAN     DEFAULT TRUE,
+   resultats_publies    BOOLEAN     DEFAULT FALSE,
    PRIMARY KEY (id_hackathon)
 );
 
@@ -46,6 +47,7 @@ CREATE TABLE evaluation (
    id_utilisateur_jury INTEGER     NOT NULL,
    id_projet           VARCHAR(50) NOT NULL,
    PRIMARY KEY (id_evaluation),
+   UNIQUE (id_utilisateur_jury, id_projet),
    FOREIGN KEY (id_utilisateur_jury) REFERENCES utilisateur (id_utilisateur),
    FOREIGN KEY (id_projet)           REFERENCES projet (id_projet)
 );
@@ -85,6 +87,8 @@ CREATE TABLE equipe (
 CREATE TABLE conference (
    id_conference VARCHAR(50),
    titre         VARCHAR(100) NOT NULL,
+   description   VARCHAR(500),
+   lieu          VARCHAR(100),
    horaires      VARCHAR(50),
    id_partenaire INTEGER      NOT NULL,
    id_hackathon  INTEGER      NOT NULL,
@@ -137,4 +141,28 @@ CREATE TABLE demande_adhesion (
    PRIMARY KEY (id_demande),
    FOREIGN KEY (id_equipe)      REFERENCES equipe (id_equipe),
    FOREIGN KEY (id_utilisateur) REFERENCES utilisateur (id_utilisateur)
+);
+
+CREATE TABLE mission (
+   id_mission              INTEGER,
+   titre                   VARCHAR(100) NOT NULL,
+   description             VARCHAR(500),
+   lieu                    VARCHAR(100),
+   horaires                VARCHAR(50),
+   statut                  VARCHAR(20) DEFAULT 'a_faire',
+   id_utilisateur_benevole INTEGER,
+   id_hackathon            INTEGER,
+   PRIMARY KEY (id_mission),
+   FOREIGN KEY (id_utilisateur_benevole) REFERENCES utilisateur (id_utilisateur),
+   FOREIGN KEY (id_hackathon)            REFERENCES hackathon (id_hackathon)
+);
+
+CREATE TABLE annonce (
+   id_annonce    INTEGER,
+   titre         VARCHAR(100)  NOT NULL,
+   message       VARCHAR(1000) NOT NULL,
+   date_creation TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+   id_hackathon  INTEGER,
+   PRIMARY KEY (id_annonce),
+   FOREIGN KEY (id_hackathon) REFERENCES hackathon (id_hackathon)
 );

@@ -1,5 +1,5 @@
 <!doctype html>
-<html th:with="tabTitle='Accueil'" lang="fr">
+<html th:with="tabTitle='Accueil'" lang="fr" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
@@ -21,8 +21,11 @@
           les benevoles et les resultats au meme endroit.
         </p>
         <div class="home-actions">
-          <a class="btn btn-primary" href="#inscription">S'inscrire au Hackathon</a>
-          <a class="btn btn-outline-light" href="#programme">Voir le Programme</a>
+          <a sec:authorize="isAnonymous()" class="btn btn-primary" th:href="@{/inscription}">S'inscrire au Hackathon</a>
+          <a sec:authorize="isAuthenticated() and !hasAnyRole('JURY', 'ADMIN')" class="btn btn-primary" th:href="@{/participant/equipe}">Mon equipe</a>
+          <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary" th:href="@{/admin}">Administration</a>
+          <a sec:authorize="hasRole('JURY')" class="btn btn-primary" th:href="@{/jury}">Espace jury</a>
+          <a class="btn btn-outline-light" th:href="@{/programme}">Voir le Programme</a>
         </div>
       </div>
     </section>

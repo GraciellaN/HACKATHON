@@ -13,7 +13,7 @@
   <main class="container my-4">
     <h2 class="mb-4 text-center">Resultats</h2>
 
-    <div class="mx-auto simple-card" style="max-width: 58rem;">
+    <div class="mx-auto simple-card" style="max-width: 58rem;" th:if="${resultatsPublies}">
       <div class="table-responsive">
         <table class="table align-middle">
           <thead>
@@ -37,6 +37,10 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="mx-auto simple-card text-center" style="max-width: 42rem;" th:unless="${resultatsPublies}">
+      <p class="mb-0 text-muted">Les resultats ne sont pas encore publies.</p>
     </div>
   </main>
 

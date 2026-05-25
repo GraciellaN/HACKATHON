@@ -39,11 +39,14 @@
             <li class="nav-item">
               <a th:href="@{/resultats}" class="nav-link">Resultats</a>
             </li>
-            <li class="nav-item" sec:authorize="hasRole('PARTICIPANT')">
+            <li class="nav-item" sec:authorize="isAuthenticated() and (hasRole('PARTICIPANT') or !hasAnyRole('JURY', 'ADMIN', 'BENEVOLE'))">
               <a th:href="@{/participant}" class="nav-link">Participant</a>
             </li>
-            <li class="nav-item" sec:authorize="hasAnyRole('JURY', 'ADMIN')">
+            <li class="nav-item" sec:authorize="hasRole('JURY')">
               <a th:href="@{/jury}" class="nav-link">Jury</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('BENEVOLE')">
+              <a th:href="@{/benevole}" class="nav-link">Benevole</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/admin}" class="nav-link">Admin</a>
@@ -93,6 +96,10 @@
       <a th:href="@{/admin/hackathon}" class="btn btn-sm btn-outline-secondary">Hackathon</a>
       <a th:href="@{/admin/equipes}" class="btn btn-sm btn-outline-secondary">Equipes</a>
       <a th:href="@{/admin/projets}" class="btn btn-sm btn-outline-secondary">Projets</a>
+      <a th:href="@{/admin/classement}" class="btn btn-sm btn-outline-secondary">Classement provisoire</a>
+      <a th:href="@{/admin/resultats}" class="btn btn-sm btn-outline-secondary">Resultats</a>
+      <a th:href="@{/admin/missions}" class="btn btn-sm btn-outline-secondary">Missions</a>
+      <a th:href="@{/admin/annonces}" class="btn btn-sm btn-outline-secondary">Annonces</a>
       <a th:href="@{/admin/conferences}" class="btn btn-sm btn-outline-secondary">Conferences</a>
       <a th:href="@{/admin/partenaires}" class="btn btn-sm btn-outline-secondary">Partenaires</a>
     </div>
