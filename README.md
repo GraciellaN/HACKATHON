@@ -62,5 +62,4 @@ Le projet m’a permis de renforcer mes compétences en **développement back-en
 
 ### Installation
 ```bash
-git clone https://github.com/tonpseudo/tonprojet.git
-cd tonprojet
+git clone https://github.com/GraciellaN/HACKATHON.git
